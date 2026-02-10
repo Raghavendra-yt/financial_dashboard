@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Finance Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-indigo-600 text-white p-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Finance Dashboard</h1>
+      <div>
+        <p class="text-sm">Welcome back,</p>
+        <p class="font-semibold">Raghavendra</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto p-6 space-y-6">
+
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl shadow p-5">
+        <p class="text-gray-500">Total Income</p>
+        <h2 id="income" class="text-2xl font-bold text-green-600">₹0</h2>
+      </div>
+
+      <div class="bg-white rounded-xl shadow p-5">
+        <p class="text-gray-500">Total Expenses</p>
+        <h2 id="expenses" class="text-2xl font-bold text-red-600">₹0</h2>
+      </div>
+
+      <div class="bg-white rounded-xl shadow p-5">
+        <p class="text-gray-500">Savings</p>
+        <h2 id="savings" class="text-2xl font-bold text-indigo-600">₹0</h2>
+      </div>
+    </section>
+
+    <!-- Chart + Transactions -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Chart -->
+      <div class="bg-white rounded-xl shadow p-6 lg:col-span-2">
+        <h3 class="font-semibold mb-4">Monthly Expenses</h3>
+        <canvas id="chart" height="120"></canvas>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="font-semibold mb-4">Recent Transactions</h3>
+        <ul id="transactions" class="space-y-3 text-sm"></ul>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const financeData = {
+      income: 50000,
+      expenses: 32000,
+      transactions: [
+        { title: "Groceries", amount: -1200 },
+        { title: "Salary", amount: 50000 },
+        { title: "Internet Bill", amount: -999 },
+        { title: "Electricity", amount: -1800 },
+      ],
+      monthlyExpenses: [4000, 3500, 6000, 5200, 7000, 6200]
+    };
+
+    // Update summary
+    document.getElementById("income").textContent = `₹${financeData.income}`;
+    document.getElementById("expenses").textContent = `₹${financeData.expenses}`;
+    document.getElementById("savings").textContent = `₹${financeData.income - financeData.expenses}`;
+
+    // Transactions
+    const txList = document.getElementById("transactions");
+    financeData.transactions.forEach(tx => {
+      const li = document.createElement("li");
+      li.className = "flex justify-between";
+      li.innerHTML = `
+        <span>${tx.title}</span>
+        <span class="${tx.amount < 0 ? 'text-red-500' : 'text-green-500'}">
+          ₹${tx.amount}
+        </span>
+      `;
+      txList.appendChild(li);
+    });
+
+    // Simple Chart (Canvas)
+    const canvas = document.getElementById("chart");
+    const ctx = canvas.getContext("2d");
+    const barWidth = 40;
+    const gap = 20;
+
+    financeData.monthlyExpenses.forEach((value, index) => {
+      const x = index * (barWidth + gap);
+      const y = canvas.height - value / 30;
+      ctx.fillStyle = "#6366F1";
+      ctx.fillRect(x, y, barWidth, value / 30);
+    });
+  </script>
+
+</body>
+</html>
